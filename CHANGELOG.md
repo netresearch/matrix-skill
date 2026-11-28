@@ -9,6 +9,12 @@ For the canonical narrative version of each release (rewritten after CI publishe
 
 ## [Unreleased]
 
+## [6.0.1] - 2026-11-28
+
+### Fixed
+
+- matrix-administration and `matrix-doctor.py` no longer request `//_synapse/…` and `//_matrix/…` when the homeserver ends with "/", as the matrix-e2ee-cli session writes it (`https://matrix.example.org/`); a proxy that routes only `/_matrix` and `/_synapse` would otherwise refuse those requests ([#237](https://github.com/netresearch/matrix-skill/pull/237))
+
 ## [6.0.0] - 2026-11-28
 
 ### Upgrading from 5.0
@@ -546,7 +552,8 @@ Added the **`matrix-administration` skill** — Synapse server operations (snaps
 
 Older releases (before this changelog was introduced) are documented on the [releases page](https://github.com/netresearch/matrix-skill/releases).
 
-[Unreleased]: https://github.com/netresearch/matrix-skill/compare/v6.0.0...HEAD
+[Unreleased]: https://github.com/netresearch/matrix-skill/compare/v6.0.1...HEAD
+[6.0.1]: https://github.com/netresearch/matrix-skill/compare/v6.0.0...v6.0.1
 [6.0.0]: https://github.com/netresearch/matrix-skill/compare/v5.0.0...v6.0.0
 [5.0.0]: https://github.com/netresearch/matrix-skill/compare/v4.4.2...v5.0.0
 [4.4.2]: https://github.com/netresearch/matrix-skill/compare/v4.4.1...v4.4.2
