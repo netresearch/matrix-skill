@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 """Tests for `_lib/cli.py` (finding, downloading, verifying the CLI binary) and
 `Build/Scripts/pin-cli-release.py` (the pin it trusts).

@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Matrix Communication
 
@@ -87,8 +87,8 @@ MIT AND CC-BY-SA-4.0 — see [LICENSE-MIT](../../LICENSE-MIT) and
 
 ## Credits
 
-Developed and maintained by [Netresearch DTT GmbH](https://www.netresearch.de/).
+Developed and maintained by [Lufox Digital GmbH](https://www.lufox.de/).
 
 ---
 
-**Made with ❤️ for Open Source by [Netresearch](https://www.netresearch.de/)**
+**Made with ❤️ for Open Source by [Lufox](https://www.lufox.de/)**

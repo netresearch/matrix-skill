@@ -1,6 +1,6 @@
 ---
 # SPDX-License-Identifier: CC-BY-SA-4.0
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 type: design
 title: ADR-002 — Retain individual bot events in room reads
 description: Measured cost of reversible grouping of repeated bot events.

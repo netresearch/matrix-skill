@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 """Tests for `_lib.rooms`: matrix.to links as ROOM, and matching a search
 term against a room of `matrix-e2ee-cli rooms --json`.
