@@ -124,7 +124,8 @@ lines. Before any such claim, read the whole error.
 **Old messages stay `[Unable to decrypt]` after a new device.** A device created
 by `matrix-e2ee-setup.py` holds no keys for messages sent before it existed.
 Once it is verified, `matrix-read-e2ee.py ROOM --request-keys` asks your own
-other sessions (Element) for them and reads the room again. In a session on
+other sessions (Element) for them, syncs for about half a minute and reads the
+room once more; keys that arrive after that need another run. In a session on
 2026-11-24, still on the matrix-nio scripts, this decrypted the messages the
 reader needed without the recovery key, after
 `matrix-key-backup.py --import-keys` had found no stored backup key; some
