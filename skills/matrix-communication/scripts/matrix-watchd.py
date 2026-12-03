@@ -4,6 +4,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
 # ///
 """Watch daemon: holds the E2EE store, logs the rooms in "watch_rooms".
 

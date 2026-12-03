@@ -19,6 +19,7 @@ Stdlib only.
 from __future__ import annotations
 
 from enum import IntEnum
+from typing import Any
 
 from _lib.condensing import Room
 
@@ -40,7 +41,9 @@ def format_rating(item: tuple[RoomRating, str]) -> str:
     return f"{rating_emoji(rating)} {message}"
 
 
-_T = {
+# Nested to different depths ("public" holds the languages directly, the
+# others hold yes/no first), so the leaves are reached through Any.
+_T: dict[str, dict[str, Any]] = {
     "room": {
         "public": {
             "en": "Is a public room",

@@ -4,6 +4,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
 # ///
 """React to a Matrix message: add, remove, swap or list your own reactions.
 

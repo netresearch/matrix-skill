@@ -4,6 +4,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
 # ///
 """Set up this skill's own E2EE device, or show its state.
 

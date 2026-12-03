@@ -4,6 +4,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
 # ///
 """Edit one of your own messages in a Matrix room (E2EE when the room is).
 

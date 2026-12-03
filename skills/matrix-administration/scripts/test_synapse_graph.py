@@ -22,6 +22,7 @@ from _lib.condensing import Room
 _spec = importlib.util.spec_from_file_location(
     "synapse_graph", os.path.join(HERE, "synapse-graph.py")
 )
+assert _spec is not None and _spec.loader is not None
 synapse_graph = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(synapse_graph)
 
@@ -46,7 +47,7 @@ class NodeLabelTests(unittest.TestCase):
         room = Room(
             id="!room:example.org",
             name='Na"me\\',
-            version='1"',
+            version='1"',  # ty: ignore[invalid-argument-type] - a str version from a snapshot is the input under test
             creator='@a"b:example.org',
             join_policy="invite-only",
         )

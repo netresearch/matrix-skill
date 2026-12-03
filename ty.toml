@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Lufox Digital GmbH
+
+# ty type-checker configuration. The shared skill-repo-skill validate workflow
+# runs `uvx ty check` from the repository root, without a virtual environment.
+#
+# Both skills ship a package named `_lib` next to their scripts, so a
+# repository-wide extra-paths entry would resolve one skill's imports against
+# the other's package. Each file that imports from its own directory instead
+# declares that directory as its root in its inline script metadata
+# (`[tool.ty.environment] root`).
+
+[environment]
+# Every script declares requires-python = ">=3.11" (PEP 723).
+python-version = "3.11"

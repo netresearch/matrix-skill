@@ -29,6 +29,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 _spec = importlib.util.spec_from_file_location(
     "matrix_http", os.path.join(HERE, "http.py")
 )
+assert _spec is not None and _spec.loader is not None
 matrix_http = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(matrix_http)
 
@@ -81,7 +82,7 @@ class Recorder(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass  # the client gave up (TimeoutTests)
 
-    def log_message(self, *args):
+    def log_message(self, format, *args):
         pass
 
 
@@ -124,6 +125,8 @@ class RequestLine(Recorder):
     """Records the raw request line: http.server collapses a leading "//"
     in self.path, so the path alone cannot show a doubled slash."""
 
+    lines: list
+
     def do_GET(self):
         self.lines.append(self.requestline.split()[1])
         super().do_GET()
@@ -145,13 +148,8 @@ class HomeserverUrlTests(unittest.TestCase):
         self.assertEqual(handler.lines, ["/_matrix/client/v3/account/whoami"])
 
 
-class SocketTimeoutTests(unittest.TestCase):
-    """matrix-doctor.py bounds a request with the socket default timeout."""
-
-    def setUp(self):
-        old = socket.getdefaulttimeout()
-        socket.setdefaulttimeout(0.3)
-        self.addCleanup(socket.setdefaulttimeout, old)
+class ServerTestCase(unittest.TestCase):
+    """Starts a Recorder server per test; holds no tests of its own."""
 
     def start(self, **attrs):
         server, handler = serve()
@@ -163,6 +161,15 @@ class SocketTimeoutTests(unittest.TestCase):
             "homeserver": f"http://127.0.0.1:{server.server_address[1]}",
             "access_token": "t",
         }
+
+
+class SocketTimeoutTests(ServerTestCase):
+    """matrix-doctor.py bounds a request with the socket default timeout."""
+
+    def setUp(self):
+        old = socket.getdefaulttimeout()
+        socket.setdefaulttimeout(0.3)
+        self.addCleanup(socket.setdefaulttimeout, old)
 
     def test_a_slow_server_is_given_up_on(self):
         config = self.start(delay=1.0)
@@ -202,10 +209,8 @@ class HangupTests(unittest.TestCase):
             self.assertIn("error", result)
 
 
-class ErrorBodyTests(unittest.TestCase):
+class ErrorBodyTests(ServerTestCase):
     """Error answers whose body is not a JSON object, or is cut off."""
-
-    start = SocketTimeoutTests.start
 
     def test_an_error_status_is_an_error_dict(self):
         config = self.start(status=502, payload={"error": "bad gateway"})

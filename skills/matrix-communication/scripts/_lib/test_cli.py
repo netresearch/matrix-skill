@@ -37,6 +37,7 @@ ROOT = _HERE.parents[3]
 _spec = importlib.util.spec_from_file_location(
     "pin_cli_release", ROOT / "Build" / "Scripts" / "pin-cli-release.py"
 )
+assert _spec is not None and _spec.loader is not None
 pin = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pin)
 

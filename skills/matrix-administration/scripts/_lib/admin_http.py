@@ -67,7 +67,7 @@ def _prefer_ipv4():
         results = original(*args, **kwargs)
         return sorted(results, key=lambda r: r[0] != socket.AF_INET)
 
-    socket.getaddrinfo = patched
+    socket.getaddrinfo = patched  # ty: ignore[invalid-assignment] - a temporary wrapper with the same call signature
     try:
         yield
     finally:

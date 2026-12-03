@@ -19,13 +19,15 @@ import os
 import sys
 import unittest
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from typing import Any
 from unittest import mock
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location(
     "synapse_migrate_room", os.path.join(_HERE, "synapse-migrate-room.py")
 )
-migrate = importlib.util.module_from_spec(_spec)
+assert _spec is not None and _spec.loader is not None
+migrate: Any = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(migrate)
 
 ROOM = "!room:example.org"

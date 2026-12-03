@@ -1,5 +1,12 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
+# ///
 
 """Tests for `_lib.formatting` markdown→HTML conversion.
 

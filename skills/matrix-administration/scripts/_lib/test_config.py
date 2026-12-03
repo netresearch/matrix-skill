@@ -1,5 +1,12 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
+# ///
 
 """Tests for the admin `_lib.config`: where the admin token comes from.
 
@@ -63,12 +70,14 @@ class AdminTokenSourceTests(unittest.TestCase):
     def test_inline_admin_token_still_works(self):
         self.write_config({**BASE, "admin_token": "syt_inline"})
         loaded, _ = self.load()
+        assert loaded is not None
         self.assertEqual(loaded["admin_token"], "syt_inline")
 
     def test_admin_token_file_is_read(self):
         (self.config_dir / "admin.token").write_text("syt_admin_file\n")
         self.write_config({**BASE, "admin_token_file": "admin.token"})
         loaded, _ = self.load()
+        assert loaded is not None
         self.assertEqual(loaded["admin_token"], "syt_admin_file")
 
     def test_environment_wins_over_file(self):
@@ -76,6 +85,7 @@ class AdminTokenSourceTests(unittest.TestCase):
         self.write_config({**BASE, "admin_token_file": "admin.token"})
         os.environ["MATRIX_ADMIN_TOKEN"] = "syt_admin_env"
         loaded, _ = self.load()
+        assert loaded is not None
         self.assertEqual(loaded["admin_token"], "syt_admin_env")
 
     def test_missing_admin_token_names_the_other_sources(self):
@@ -95,6 +105,7 @@ class AdminTokenSourceTests(unittest.TestCase):
     def test_token_file_not_required_when_admin_is_not(self):
         self.write_config(BASE)
         loaded, _ = self.load(require_admin=False)
+        assert loaded is not None
         self.assertEqual(loaded["homeserver"], BASE["homeserver"])
 
     def write_session(self, **fields) -> None:
@@ -108,7 +119,7 @@ class AdminTokenSourceTests(unittest.TestCase):
             homeserver=BASE["homeserver"], user_id="@a:e", access_token="syt_device"
         )
         loaded, err = self.load()
-        self.assertIsNotNone(loaded, err)
+        assert loaded is not None, err
         self.assertEqual(loaded["admin_token"], "syt_device")
 
     def test_the_session_follows_xdg_data_home(self):
@@ -120,14 +131,14 @@ class AdminTokenSourceTests(unittest.TestCase):
         )
         self.write_config(BASE)
         loaded, err = self.load()
-        self.assertIsNotNone(loaded, err)
+        assert loaded is not None, err
         self.assertEqual(loaded["admin_token"], "syt_xdg")
 
     def test_the_session_token_goes_to_the_sessions_homeserver(self):
         self.write_config({"homeserver": "https://other.example.org"})
         self.write_session(homeserver=BASE["homeserver"], access_token="syt_device")
         loaded, err = self.load()
-        self.assertIsNotNone(loaded, err)
+        assert loaded is not None, err
         self.assertEqual(loaded["homeserver"], BASE["homeserver"])
 
     def test_a_session_without_homeserver_is_absent(self):
@@ -160,7 +171,7 @@ class AdminTokenSourceTests(unittest.TestCase):
                     homeserver="https://other.example.org", access_token="syt_device"
                 )
                 loaded, err = self.load()
-                self.assertIsNotNone(loaded, err)
+                assert loaded is not None, err
                 self.assertEqual(loaded["admin_token"], "syt_admin")
                 self.assertEqual(loaded["homeserver"], BASE["homeserver"])
 
