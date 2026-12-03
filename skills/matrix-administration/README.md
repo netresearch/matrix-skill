@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Matrix Administration
 
@@ -102,8 +102,8 @@ MIT for code, CC-BY-SA-4.0 for documentation. See [`LICENSE-MIT`](../../LICENSE-
 
 ## Credits
 
-Developed and maintained by [Netresearch DTT GmbH](https://www.netresearch.de/). Originally derived from the internal `matrix-tools` Node.js scripts; ported to Python and generalised for any Synapse homeserver.
+Developed and maintained by [Lufox Digital GmbH](https://www.lufox.de/). Originally derived from the internal `matrix-tools` Node.js scripts; ported to Python and generalised for any Synapse homeserver.
 
 ---
 
-**Made with ❤️ for Open Source by [Netresearch](https://www.netresearch.de/)**
+**Made with ❤️ for Open Source by [Lufox](https://www.lufox.de/)**

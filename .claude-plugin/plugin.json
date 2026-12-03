@@ -3,8 +3,8 @@
   "version": "6.0.1",
   "description": "Agentic Skills for Matrix: client-side chat (matrix-communication), Synapse homeserver administration (matrix-administration), and structured announcement composition (matrix-announcement). Works with any Matrix/Synapse homeserver.",
   "author": {
-    "name": "Netresearch DTT GmbH",
-    "url": "https://www.netresearch.de"
+    "name": "Lufox Digital GmbH",
+    "url": "https://www.lufox.de/"
   },
   "repository": "https://github.com/netresearch/matrix-skill",
   "license": "(MIT AND CC-BY-SA-4.0)",

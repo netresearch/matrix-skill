@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 """Tests for `_lib/room_lookup.py`: a room shorthand reaches the room the
 scripts of version 4 chose, never matrix-e2ee-cli's own display-name pick.
