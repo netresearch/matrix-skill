@@ -121,6 +121,17 @@ the last line of a store error, matched it against an old memory note and report
 the E2EE store as defective — the message had named the real cause in its first two
 lines. Before any such claim, read the whole error.
 
+**Old messages stay `[Unable to decrypt]` after a new device.** A device created
+by `matrix-e2ee-setup.py` holds no keys for messages sent before it existed.
+Once it is verified, `matrix-read-e2ee.py ROOM --request-keys` asks your own
+other sessions (Element) for them, syncs for about half a minute and reads the
+room once more; keys that arrive after that need another run. In a session on
+2026-11-24, still on the matrix-nio scripts, this decrypted the messages the
+reader needed without the recovery key, after
+`matrix-key-backup.py --import-keys` had found no stored backup key; some
+older messages stayed undecryptable, so it is a partial recovery, not a
+replacement for the key backup.
+
 - **Reusing a running client's access token.** The one mistake here that damages
   something outside this skill — it hijacks that client's device and breaks
   decryption *in that client*, silently, and nothing fails at the moment you
