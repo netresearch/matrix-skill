@@ -117,7 +117,7 @@ See https://github.com/lufox-digital/peer-qa-review-skill for details.
 ### ✓ Linked, destination-as-text
 
 ```html
-Repo: <a href="https://github.com/lufox-digital/peer-qa-review-skill">netresearch/peer-qa-review-skill</a>
+Repo: <a href="https://github.com/lufox-digital/peer-qa-review-skill">lufox-digital/peer-qa-review-skill</a>
 ```
 
 ## ✗ Three-column ASCII table

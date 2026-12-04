@@ -88,4 +88,4 @@ The token is server-admin. Read [`references/safety-guide.md`](references/safety
 - [`references/room-health-checks.md`](references/room-health-checks.md) — rules + remediation
 - [`references/room-graph-pipeline.md`](references/room-graph-pipeline.md) — Docker dashboard recipe
 - [`references/safety-guide.md`](references/safety-guide.md) — destructive-op checklist
-- Source: [netresearch/matrix-skill](https://github.com/lufox-digital/matrix-skill)
+- Source: [lufox-digital/matrix-skill](https://github.com/lufox-digital/matrix-skill)

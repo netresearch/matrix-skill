@@ -54,7 +54,7 @@ Notifications, push alerts, screen readers, search indexes, IRC/XMPP bridges, an
   "msgtype": "m.text",
   "format":  "org.matrix.custom.html",
   "body":    "Release: github-release-skill v0.2.0\nRepo: https://github.com/lufox-digital/github-release-skill",
-  "formatted_body": "<p><strong>Release:</strong> <code>github-release-skill</code> v0.2.0<br/>Repo: <a href=\"https://github.com/lufox-digital/github-release-skill\">netresearch/github-release-skill</a></p>"
+  "formatted_body": "<p><strong>Release:</strong> <code>github-release-skill</code> v0.2.0<br/>Repo: <a href=\"https://github.com/lufox-digital/github-release-skill\">lufox-digital/github-release-skill</a></p>"
 }
 ```
 
