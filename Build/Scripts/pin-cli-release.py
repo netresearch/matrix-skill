@@ -8,7 +8,7 @@ Usage:
     Build/Scripts/pin-cli-release.py SHA256SUMS VERSION
 
 SHA256SUMS is the file of that release (gh release download vVERSION
--R netresearch/matrix-e2ee-cli -p SHA256SUMS). Every asset the skill maps a
+-R lufox-digital/matrix-e2ee-cli -p SHA256SUMS). Every asset the skill maps a
 platform to must be listed; the result is written to
 skills/matrix-communication/scripts/_lib/cli_release.json, the only place the
 skill takes the version and the hashes from. VERSION must be X.Y.Z (a leading
