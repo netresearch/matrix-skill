@@ -66,7 +66,7 @@ def asset_name(system: str | None = None, machine: str | None = None) -> str:
     if asset is None:
         raise CliError(
             f"no matrix-e2ee-cli release for {system} {machine}; build it from "
-            f"https://github.com/netresearch/matrix-e2ee-cli and set {ENV_OVERRIDE} "
+            f"https://github.com/lufox-digital/matrix-e2ee-cli and set {ENV_OVERRIDE} "
             "to the binary"
         )
     return asset

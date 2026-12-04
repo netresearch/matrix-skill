@@ -47,11 +47,11 @@ answer, without a second process ever touching the encryption state.
 
 ### Marketplace (Recommended)
 
-Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
+Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketplace) once, then browse and install skills:
 
 ```bash
 # Claude Code
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install matrix-communication@netresearch-claude-code-marketplace
 ```
 
@@ -61,7 +61,7 @@ Since Claude Code 2.1.157 a plugin directory under your personal skills director
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/matrix-skill.git \
+git clone https://github.com/lufox-digital/matrix-skill.git \
   ~/.claude/skills/matrix-communication
 ```
 
@@ -72,19 +72,19 @@ It loads as `matrix-communication@skills-dir` on the next session. Update with `
 Install with any [Agent Skills](https://agentskills.io)-compatible agent:
 
 ```bash
-npx skills add https://github.com/netresearch/matrix-skill --skill matrix-communication
+npx skills add https://github.com/lufox-digital/matrix-skill --skill matrix-communication
 ```
 
 > **Limitation:** `npx skills` installs `SKILL.md`-based skills only. This repo also ships `commands`, which it does not install — use the marketplace or the skills directory for those.
 
 ### Download Release
 
-Download the [latest release](https://github.com/netresearch/matrix-skill/releases/latest) and extract to your agent's skills directory.
+Download the [latest release](https://github.com/lufox-digital/matrix-skill/releases/latest) and extract to your agent's skills directory.
 
 ### Git Clone
 
 ```bash
-git clone https://github.com/netresearch/matrix-skill.git
+git clone https://github.com/lufox-digital/matrix-skill.git
 ```
 
 ### Composer (PHP Projects)
@@ -93,7 +93,7 @@ git clone https://github.com/netresearch/matrix-skill.git
 composer require netresearch/matrix-skill
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin).
+Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 ### npm (Node Projects)
 
 ```bash
@@ -102,7 +102,7 @@ npm install --save-dev \
   github:netresearch/matrix-skill
 ```
 
-Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
+Requires [@netresearch/agent-skill-coordinator](https://github.com/lufox-digital/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
 
 ```json
 {
@@ -115,7 +115,7 @@ Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/n
 ## Prerequisites
 
 [`uv`](https://docs.astral.sh/uv/) runs the scripts. E2EE needs nothing else: the
-`*-e2ee.py` scripts run [matrix-e2ee-cli](https://github.com/netresearch/matrix-e2ee-cli)
+`*-e2ee.py` scripts run [matrix-e2ee-cli](https://github.com/lufox-digital/matrix-e2ee-cli)
 and download its release binary for Linux, macOS (x86_64 and arm64) or Windows
 (x86_64) on first use, checked against the SHA-256 pinned in the skill.
 `MATRIX_E2EE_CLI=/path/to/binary` uses a binary of your own.
@@ -194,7 +194,7 @@ uv run $C/matrix-doctor.py           # verifies every credential against the hom
 runs alongside your Element client. It logs in once with your password, which is
 used and not stored. With a session already in place it only shows its state;
 `--force` replaces a dead or foreign device. The E2EE scripts are wrappers around
-[matrix-e2ee-cli](https://github.com/netresearch/matrix-e2ee-cli) (matrix-sdk);
+[matrix-e2ee-cli](https://github.com/lufox-digital/matrix-e2ee-cli) (matrix-sdk);
 `matrix-e2ee-cli.py` runs any of its other commands.
 
 | Script | Purpose |
@@ -391,18 +391,18 @@ matrix-skill/
 
 This repository follows the Lufox organisation policies:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved, and continuity.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
 
 The security assurance case for these skills (threat model, trust boundaries, where tokens and key material are read, stored and sent, countermeasures and limits) is in [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md).
 
 Checks that run on pull requests in this repository:
 
 - Every pull request: Skill Validation (`lint.yml`: skill structure, markdownlint, yamllint, actionlint, JSON syntax, ShellCheck, ruff lint and format), Eval Validation (`eval-validate.yml`), Unit Tests (`tests.yml`: every `skills/**/test_*.py` suite) and Label PR (`labeler.yml`).
-- Pull requests to `main` or `master`: `security.yml` with Betterleaks (secret scanning), zizmor (workflow static analysis), dependency review (fails on vulnerabilities of severity high or above), Composer Audit and Opengrep SAST (thresholds as in the organisation's [static analysis rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast)), and CodeQL (actions, python); Harness Verification (`harness-verify.yml`) and Template Drift (`check-template-drift.yml`).
+- Pull requests to `main` or `master`: `security.yml` with Betterleaks (secret scanning), zizmor (workflow static analysis), dependency review (fails on vulnerabilities of severity high or above), Composer Audit and Opengrep SAST (thresholds as in the organisation's [static analysis rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast)), and CodeQL (actions, python); Harness Verification (`harness-verify.yml`) and Template Drift (`check-template-drift.yml`).
 - Every pull request, skipped unless Renovate or Dependabot opened it: Auto-merge dependency PRs (`auto-merge-deps.yml`).
 - Configured outside the workflow files: SonarCloud Code Analysis (automatic analysis, settings in `.sonarcloud.properties`), the DCO check and the CodeRabbit review status. Code scanning also reports each analyser's results as a check run of its own: `CodeQL`, `SonarCloud`, `zizmor`, `betterleaks` and `Opengrep OSS`. GitHub secret scanning with push protection is enabled as a repository setting.
 

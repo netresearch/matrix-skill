@@ -154,7 +154,7 @@ uv run ${CLAUDE_SKILL_DIR}/scripts/matrix-key-backup.py --import-keys   # prompt
 uv run ${CLAUDE_SKILL_DIR}/scripts/matrix-e2ee-cli.py COMMAND [ARGS]   # any other matrix-e2ee-cli command
 ```
 
-The E2EE scripts run [matrix-e2ee-cli](https://github.com/netresearch/matrix-e2ee-cli),
+The E2EE scripts run [matrix-e2ee-cli](https://github.com/lufox-digital/matrix-e2ee-cli),
 downloaded on first use and checked against the SHA-256 pinned in
 `scripts/_lib/cli_release.json` (`MATRIX_E2EE_CLI=/path` uses your own binary).
 The first E2EE command on a machine with a matrix-nio store of version 4 or

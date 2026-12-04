@@ -38,4 +38,4 @@ field added instead of a wrong story repeated.
 Burned 2026-08-13: two reactions and two redactions from one sender within three
 seconds were reported as "took back the reactions just set". They were two
 different messages, and the log carried no relation at all — which is why it does
-now ([#104](https://github.com/netresearch/matrix-skill/issues/104)).
+now ([#104](https://github.com/lufox-digital/matrix-skill/issues/104)).

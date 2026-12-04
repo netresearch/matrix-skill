@@ -67,7 +67,7 @@ curl -s -X PUT \
 #    directory; the matrix-communication scripts live one directory up.
 #    Do NOT quote it — it is a literal substitution, not a shell variable.
 uv run ${CLAUDE_SKILL_DIR}/../matrix-communication/scripts/matrix-send-e2ee.py "$ROOM" \
-  '**Install:** `/install-plugin https://github.com/netresearch/github-release-skill`'
+  '**Install:** `/install-plugin https://github.com/lufox-digital/github-release-skill`'
 ```
 
 > **Note:** `m.notice` is a *text* msgtype — there is no notice-flavoured `m.image`. For text-only announcements that should be unreplyable by other bots, pass `--notice` to `matrix-send-e2ee.py`. For an image announcement that should still be skipped by auto-replying bots, send the card as `m.image` (the recipe above) and then a follow-up `m.text` via `matrix-send-e2ee.py … --notice` carrying the install command and links — bots that respect `m.notice` will then ignore the whole announcement, since they ignore the text and the image is wordless.
@@ -103,7 +103,7 @@ Either set the image's `body` to the full plaintext fallback the announcement wo
 ```json
 {
   "msgtype": "m.image",
-  "body": "Release: github-release-skill v0.2.0\n\nWhat's new:\n- detects ecosystem & bumps versions\n- signed annotated tags only\n- rewrites release notes into narrative\n\nInstall: /install-plugin https://github.com/netresearch/github-release-skill\nRepo: https://github.com/netresearch/github-release-skill",
+  "body": "Release: github-release-skill v0.2.0\n\nWhat's new:\n- detects ecosystem & bumps versions\n- signed annotated tags only\n- rewrites release notes into narrative\n\nInstall: /install-plugin https://github.com/lufox-digital/github-release-skill\nRepo: https://github.com/lufox-digital/github-release-skill",
   "url": "mxc://example.com/abc123…",
   "info": { "w": 1200, "h": 630, "mimetype": "image/png", "size": 184223 }
 }

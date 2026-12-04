@@ -77,7 +77,7 @@ Render headings as `<strong>Heading:</strong>` on its own line, or `<h3>` if the
 ```
 ✗ More info: <a href="…/issues/4365">here</a>
 ✓ Tracking: <a href="…/issues/4365">NRS-4365</a>
-✓ Repo: <a href="https://github.com/netresearch/github-release-skill">github.com/netresearch/github-release-skill</a>
+✓ Repo: <a href="https://github.com/lufox-digital/github-release-skill">github.com/lufox-digital/github-release-skill</a>
 ```
 
 The link text should be the destination's identity (ticket, repo, doc title), not a verb.

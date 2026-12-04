@@ -146,4 +146,4 @@ Use the `#test` room (or a room named `test`) for all testing. Never test in pro
 
 ### Repo
 - [Architecture](docs/ARCHITECTURE.md) — system design and distribution · [Security assurance case](docs/SECURITY-ASSURANCE.md) — trust boundaries, where tokens and key material are read, stored and sent, limits
-- [Source](https://github.com/netresearch/matrix-skill)
+- [Source](https://github.com/lufox-digital/matrix-skill)

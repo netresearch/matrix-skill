@@ -28,7 +28,7 @@ What it blocks:
 • gh release create / delete
 • Lightweight tags (git tag without -s)
 
-Install: /install-plugin https://github.com/netresearch/github-release-skill
+Install: /install-plugin https://github.com/lufox-digital/github-release-skill
 ```
 
 ## ✗ Bold lead-in paragraphs
@@ -111,13 +111,13 @@ Media download + E2EE decryption.
 ## ✗ Inline raw URLs
 
 ```
-See https://github.com/netresearch/peer-qa-review-skill for details.
+See https://github.com/lufox-digital/peer-qa-review-skill for details.
 ```
 
 ### ✓ Linked, destination-as-text
 
 ```html
-Repo: <a href="https://github.com/netresearch/peer-qa-review-skill">netresearch/peer-qa-review-skill</a>
+Repo: <a href="https://github.com/lufox-digital/peer-qa-review-skill">netresearch/peer-qa-review-skill</a>
 ```
 
 ## ✗ Three-column ASCII table

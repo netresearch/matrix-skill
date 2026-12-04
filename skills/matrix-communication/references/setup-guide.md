@@ -36,7 +36,7 @@ device is checked the same way in the `e2ee_setup` row. It has three outcomes:
 token — could not be verified" rather than "All checks passed", so a passing
 doctor never implies a working credential.
 
-**Required:** the [matrix-e2ee-cli](https://github.com/netresearch/matrix-e2ee-cli)
+**Required:** the [matrix-e2ee-cli](https://github.com/lufox-digital/matrix-e2ee-cli)
 binary for this platform (Linux and macOS on x86_64 and arm64, Windows on
 x86_64). The scripts download the release pinned in
 `scripts/_lib/cli_release.json` on first use and check its SHA-256;
