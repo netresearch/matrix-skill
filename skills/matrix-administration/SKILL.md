@@ -8,7 +8,7 @@ compatibility: "Requires uv (runs the scripts on Python 3.11 or later; stdlib on
 metadata:
   author: Lufox Digital GmbH
   version: "6.0.1"
-  repository: https://github.com/netresearch/matrix-skill
+  repository: https://github.com/lufox-digital/matrix-skill
 allowed-tools: Bash(uv run ${CLAUDE_SKILL_DIR}/scripts/*) Bash(uv run skills/matrix-administration/scripts/*) Bash(dot:*) Read Write
 ---
 
@@ -88,4 +88,4 @@ The token is server-admin. Read [`references/safety-guide.md`](references/safety
 - [`references/room-health-checks.md`](references/room-health-checks.md) — rules + remediation
 - [`references/room-graph-pipeline.md`](references/room-graph-pipeline.md) — Docker dashboard recipe
 - [`references/safety-guide.md`](references/safety-guide.md) — destructive-op checklist
-- Source: [netresearch/matrix-skill](https://github.com/netresearch/matrix-skill)
+- Source: [lufox-digital/matrix-skill](https://github.com/lufox-digital/matrix-skill)

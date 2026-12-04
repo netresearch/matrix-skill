@@ -8,7 +8,7 @@ compatibility: "Requires uv (runs the scripts on Python 3.11 or later). Matrix h
 metadata:
   author: Lufox Digital GmbH
   version: "6.0.1"
-  repository: https://github.com/netresearch/matrix-skill
+  repository: https://github.com/lufox-digital/matrix-skill
 allowed-tools: Bash(uv run ${CLAUDE_SKILL_DIR}/scripts/*) Bash(uv run skills/matrix-communication/scripts/*) Read Write
 ---
 

@@ -7,7 +7,7 @@ Send and receive messages in Matrix chat rooms with full E2EE encryption support
 
 ## Features
 
-- **E2EE Encryption** - Full end-to-end encryption support, through the [matrix-e2ee-cli](https://github.com/netresearch/matrix-e2ee-cli) binary (downloaded on first use, pinned by SHA-256)
+- **E2EE Encryption** - Full end-to-end encryption support, through the [matrix-e2ee-cli](https://github.com/lufox-digital/matrix-e2ee-cli) binary (downloaded on first use, pinned by SHA-256)
 - **Send Messages** - Post to any joined room with markdown formatting
 - **Read Messages** - Decrypt and read encrypted messages
 - **Live Awareness** - A daemon follows rooms and appends every event to a log the agent tails while it works
@@ -21,17 +21,17 @@ Send and receive messages in Matrix chat rooms with full E2EE encryption support
 
 ## Installation
 
-### Option 1: Via Netresearch Marketplace (Recommended)
+### Option 1: Via Lufox Marketplace (Recommended)
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 ```
 
 Then install with `/install-plugin netresearch/matrix-skill`
 
 ### Option 2: Download Release
 
-Download the [latest release](https://github.com/netresearch/matrix-skill/releases/latest) and extract to `~/.claude/skills/matrix-communication/`
+Download the [latest release](https://github.com/lufox-digital/matrix-skill/releases/latest) and extract to `~/.claude/skills/matrix-communication/`
 
 ## Usage
 

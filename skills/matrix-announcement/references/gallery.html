@@ -360,9 +360,9 @@
       <pre><code>{
   "msgtype": "m.text",
   "format":  "org.matrix.custom.html",
-  "body":    "Release: github-release-skill v0.2.0\nRepo: https://github.com/netresearch/github-release-skill",
+  "body":    "Release: github-release-skill v0.2.0\nRepo: https://github.com/lufox-digital/github-release-skill",
   "formatted_body":
-    "&lt;p&gt;&lt;strong&gt;Release:&lt;/strong&gt; &lt;code&gt;github-release-skill&lt;/code&gt; v0.2.0&lt;br/&gt;Repo: &lt;a href=\"https://github.com/netresearch/github-release-skill\"&gt;netresearch/github-release-skill&lt;/a&gt;&lt;/p&gt;"
+    "&lt;p&gt;&lt;strong&gt;Release:&lt;/strong&gt; &lt;code&gt;github-release-skill&lt;/code&gt; v0.2.0&lt;br/&gt;Repo: &lt;a href=\"https://github.com/lufox-digital/github-release-skill\"&gt;lufox-digital/github-release-skill&lt;/a&gt;&lt;/p&gt;"
 }</code></pre>
 
       <p><strong>m.text vs m.notice.</strong> Use <code>m.notice</code> for unattended automation. Clients render it visually muted and bots are forbidden from auto-replying &mdash; this prevents bot-on-bot loops. Use <code>m.text</code> when an agent posts on behalf of a human who reviewed the message.</p>
@@ -656,12 +656,12 @@ curl -s -X PUT \
       <div class="compare">
         <div class="bad">
           <div class="label">✗ Inline raw URLs</div>
-          <pre><code>See https://github.com/netresearch/peer-qa-review-skill for details.</code></pre>
+          <pre><code>See https://github.com/lufox-digital/peer-qa-review-skill for details.</code></pre>
         </div>
         <div class="good">
           <div class="label">✓ Linked, destination-as-text</div>
-          <pre><code>Repo: &lt;a href="https://github.com/netresearch/peer-qa-review-skill"&gt;
-  netresearch/peer-qa-review-skill
+          <pre><code>Repo: &lt;a href="https://github.com/lufox-digital/peer-qa-review-skill"&gt;
+  lufox-digital/peer-qa-review-skill
 &lt;/a&gt;</code></pre>
         </div>
       </div>
@@ -714,8 +714,8 @@ curl -s -X PUT \
                 <li><code>gh release delete</code> &mdash; blocked (doesn&rsquo;t recover burned tags)</li>
                 <li>Tag deletion from remote &mdash; blocked, recommends patch version</li>
               </ul>
-              <p><strong>Install:</strong> <code>/install-plugin https://github.com/netresearch/github-release-skill</code><br/>
-              <strong>Repo:</strong> <a href="https://github.com/netresearch/github-release-skill">github.com/netresearch/github-release-skill</a></p>
+              <p><strong>Install:</strong> <code>/install-plugin https://github.com/lufox-digital/github-release-skill</code><br/>
+              <strong>Repo:</strong> <a href="https://github.com/lufox-digital/github-release-skill">github.com/lufox-digital/github-release-skill</a></p>
             </div>
           </div>
         </div>
@@ -739,7 +739,7 @@ curl -s -X PUT \
                 <li><code>jira-qa-gather.py</code> bundles issue, description, comments, worklog, links into one call</li>
                 <li>Saves 4&ndash;5 separate API calls per QA review</li>
               </ul>
-              <p><strong>Tracking:</strong> <a href="https://issues.example.com/browse/NRS-4380">NRS-4380</a> &middot; <strong>Repo:</strong> <a href="https://github.com/netresearch/jira-skill">netresearch/jira-skill</a></p>
+              <p><strong>Tracking:</strong> <a href="https://issues.example.com/browse/NRS-4380">NRS-4380</a> &middot; <strong>Repo:</strong> <a href="https://github.com/lufox-digital/jira-skill">lufox-digital/jira-skill</a></p>
             </div>
           </div>
         </div>

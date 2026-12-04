@@ -3,7 +3,7 @@
 
 # Security assurance case
 
-This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md). Components and data flows: [ARCHITECTURE.md](ARCHITECTURE.md). Scanner findings reviewed earlier: [SECURITY-AUDIT.md](../SECURITY-AUDIT.md).
+This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md). Components and data flows: [ARCHITECTURE.md](ARCHITECTURE.md). Scanner findings reviewed earlier: [SECURITY-AUDIT.md](../SECURITY-AUDIT.md).
 
 Paths below are relative to `skills/matrix-communication/scripts/` (`C/`) and `skills/matrix-administration/scripts/` (`A/`).
 
@@ -12,7 +12,7 @@ Paths below are relative to `skills/matrix-communication/scripts/` (`C/`) and `s
 | Part | Files | Runs where |
 | --- | --- | --- |
 | Skill instructions for an AI agent | `skills/*/SKILL.md`, `skills/*/references/*.md`, `commands/work-update.md` | Read by the agent; not executed. The agent runs the scripts they describe with the user's privileges. |
-| Chat scripts (Client-Server API) | `C/matrix-*.py`, `C/_lib/` | On the user's machine, via `uv run`, stdlib only. Every `matrix-*.py` script except `matrix-doctor.py` translates its flags and runs the [matrix-e2ee-cli](https://github.com/netresearch/matrix-e2ee-cli) binary, which does all end-to-end encryption and every request to the homeserver; `matrix-doctor.py` asks `/account/whoami` itself (`C/_lib/http.py`). |
+| Chat scripts (Client-Server API) | `C/matrix-*.py`, `C/_lib/` | On the user's machine, via `uv run`, stdlib only. Every `matrix-*.py` script except `matrix-doctor.py` translates its flags and runs the [matrix-e2ee-cli](https://github.com/lufox-digital/matrix-e2ee-cli) binary, which does all end-to-end encryption and every request to the homeserver; `matrix-doctor.py` asks `/account/whoami` itself (`C/_lib/http.py`). |
 | matrix-e2ee-cli binary | Downloaded from that repository's GitHub release into `<data dir>/matrix-skill/cli/<version>/` (`C/_lib/cli.py`) | On the user's machine, as a child process of the wrappers. Its own security case is that repository's; this document covers how the skill obtains and calls it. |
 | Watch daemon | `matrix-e2ee-cli watch-daemon`, started by `C/matrix-watchd.py`; reader `matrix-e2ee-cli watch` through `C/matrix-watch.py` | A background process of the user that syncs, decrypts and appends events to per-room logs, and serves the CLI's send/react/edit/redact on a Unix socket. |
 | Homeserver administration scripts | `A/synapse-*.py`, `A/_lib/` | On the user's machine, stdlib only, against the Synapse Admin API with a server-admin token. |
@@ -83,7 +83,7 @@ The repository ships no server component, no container image and no compiled cod
 | A token kept in `config.json` has to be rotated or shared with the rest of the configuration | Tokens can come from the environment or a separate file; precedence environment, file, inline value | `resolve_tokens` in both `_lib/config.py`; `C/_lib/test_config.py`, `A/_lib/test_config.py` |
 | A command runs through a shell with attacker-influenced text (CWE-78) | `subprocess` is called with argument lists and without `shell=True` (the E2EE binary in the wrappers, the takeover and the doctor, `dot` in the graph script) | `run` in `C/_lib/cli.py`, `migrate` in `C/_lib/cutover.py`, `C/matrix-doctor.py`, `A/synapse-graph.py` |
 | A secret is committed | Betterleaks scans every push to `main` and every pull request to `main` | `.github/workflows/security.yml` |
-| Insecure code or workflow patterns | Opengrep SAST fails on findings at the threshold the organisation's [static analysis rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast) sets; zizmor analyses the workflows; ruff and ShellCheck run in Skill Validation | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
+| Insecure code or workflow patterns | Opengrep SAST fails on findings at the threshold the organisation's [static analysis rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast) sets; zizmor analyses the workflows; ruff and ShellCheck run in Skill Validation | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
 | A released archive is tampered with | The release workflow publishes a Cosign-signed `SHA256SUMS.txt` and build-provenance attestations | `.github/workflows/release.yml` (calls the skill-repo-skill release reusable) |
 
 Which of these checks must pass before a pull request can merge is set in the branch protection of `main`, not in this repository.

@@ -84,7 +84,7 @@ uv run skills/matrix-communication/scripts/matrix-send-e2ee.py '#encrypted-room:
 ```
 
 Every E2EE script is a thin wrapper around
-[matrix-e2ee-cli](https://github.com/netresearch/matrix-e2ee-cli) (Rust,
+[matrix-e2ee-cli](https://github.com/lufox-digital/matrix-e2ee-cli) (Rust,
 matrix-sdk). The wrapper downloads the release binary pinned in
 `scripts/_lib/cli_release.json` on first use and checks its SHA-256 before
 every run; `MATRIX_E2EE_CLI=/path/to/binary` uses a binary of your own instead.

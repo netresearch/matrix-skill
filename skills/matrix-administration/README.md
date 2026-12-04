@@ -18,17 +18,17 @@ Operate on a Synapse Matrix homeserver via the [Synapse Admin API](https://eleme
 
 ## Installation
 
-### Via the Netresearch marketplace (recommended)
+### Via the Lufox marketplace (recommended)
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 ```
 
 Then `/install-plugin netresearch/matrix-skill`. Both `matrix-communication` and `matrix-administration` ship in the same plugin.
 
 ### Via release download
 
-Grab the [latest release](https://github.com/netresearch/matrix-skill/releases/latest) and extract to `~/.claude/skills/matrix-administration/`.
+Grab the [latest release](https://github.com/lufox-digital/matrix-skill/releases/latest) and extract to `~/.claude/skills/matrix-administration/`.
 
 ## Configuration
 

@@ -8,7 +8,7 @@ compatibility: "Pairs with matrix-communication for sending. Optional: Chromium 
 metadata:
   author: Lufox Digital GmbH
   version: "6.0.1"
-  repository: https://github.com/netresearch/matrix-skill
+  repository: https://github.com/lufox-digital/matrix-skill
 allowed-tools: Bash(chromium:*) Bash(curl:*) Bash(jq:*) Read Write
 ---
 

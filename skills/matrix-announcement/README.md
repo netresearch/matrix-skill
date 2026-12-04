@@ -26,17 +26,17 @@ A Matrix room with five active bots quickly becomes unreadable when each one pos
 
 ## Installation
 
-### Via the Netresearch marketplace (recommended)
+### Via the Lufox marketplace (recommended)
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 ```
 
 Then `/install-plugin netresearch/matrix-skill`. Ships alongside `matrix-communication` and `matrix-administration`.
 
 ### Via release download
 
-Grab the [latest release](https://github.com/netresearch/matrix-skill/releases/latest) and extract to `~/.claude/skills/matrix-announcement/`.
+Grab the [latest release](https://github.com/lufox-digital/matrix-skill/releases/latest) and extract to `~/.claude/skills/matrix-announcement/`.
 
 ## Usage
 
