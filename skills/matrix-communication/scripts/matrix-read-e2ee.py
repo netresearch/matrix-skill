@@ -4,6 +4,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
 # ///
 """Read the last messages of a Matrix room, decrypted.
 

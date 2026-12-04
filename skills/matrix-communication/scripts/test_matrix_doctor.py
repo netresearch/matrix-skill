@@ -24,13 +24,15 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location(
     "matrix_doctor", os.path.join(_HERE, "matrix-doctor.py")
 )
-doctor = importlib.util.module_from_spec(_spec)
+assert _spec is not None and _spec.loader is not None
+doctor: Any = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(doctor)
 
 CONFIG = {

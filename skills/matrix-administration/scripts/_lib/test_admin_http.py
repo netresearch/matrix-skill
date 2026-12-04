@@ -1,5 +1,12 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
+# ///
 
 """Tests for `_lib/admin_http.py`: the token stays with the homeserver's origin.
 
@@ -40,7 +47,7 @@ class Recorder(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def log_message(self, *args):
+    def log_message(self, format, *args):
         pass
 
 
@@ -94,6 +101,8 @@ class TokenTests(unittest.TestCase):
 class RequestLine(Recorder):
     """Records the raw request line: http.server collapses a leading "//"
     in self.path, so the path alone cannot show a doubled slash."""
+
+    lines: list
 
     def do_GET(self):
         self.lines.append(self.requestline.split()[1])

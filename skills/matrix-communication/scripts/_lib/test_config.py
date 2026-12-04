@@ -1,5 +1,12 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
+# ///
 
 """Tests for `_lib.config`: where the admin token comes from, and that the
 config's access_token is no longer read.

@@ -66,3 +66,14 @@ repos:
     rev: v0.11.0.1
     hooks:
       - id: shellcheck
+
+  # The reusable validate.yml runs the same command; ty takes its settings
+  # from ty.toml.
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty check
+        entry: env -u VIRTUAL_ENV uvx ty check --exclude .skill-repo-tools
+        language: system
+        types: [python]
+        pass_filenames: false

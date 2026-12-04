@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+#
+# [tool.ty.environment]
+# root = ["../../skills/matrix-communication/scripts"]
+# ///
 
 """Pin a matrix-e2ee-cli release in the matrix-communication skill.
 

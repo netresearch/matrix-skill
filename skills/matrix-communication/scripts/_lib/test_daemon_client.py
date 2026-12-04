@@ -1,5 +1,12 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
+# ///
 
 """Tests for `_lib.daemon_client`.
 
@@ -20,6 +27,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -66,9 +74,9 @@ class RoutingTests(unittest.TestCase):
         self.dir = pathlib.Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.path = self.dir / "daemon.sock"
-        real = daemon_client.socket_path
-        daemon_client.socket_path = lambda: self.path
-        self.addCleanup(setattr, daemon_client, "socket_path", real)
+        patcher = mock.patch.object(daemon_client, "socket_path", lambda: self.path)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_no_socket_file_means_no_daemon(self):
         self.assertIsNone(daemon_request({"op": "status"}))
@@ -85,6 +93,7 @@ class RoutingTests(unittest.TestCase):
         got = daemon_request({"op": "send", "room": "!r:e", "body": "hi"})
         self.assertEqual(got, {"ok": True, "event_id": "$x"})
         fake.thread.join(timeout=5)
+        assert fake.received is not None
         self.assertEqual(fake.received["op"], "send")
         self.assertEqual(fake.received["body"], "hi")
 
@@ -94,7 +103,7 @@ class RoutingTests(unittest.TestCase):
         fake = FakeDaemon(self.path, {"ok": False, "error": "no such room"})
         self.addCleanup(fake.close)
         got = daemon_request({"op": "send", "room": "!r:e", "body": "hi"})
-        self.assertIsNotNone(got)
+        assert got is not None
         self.assertFalse(got["ok"])
         self.assertIn("no such room", got["error"])
 
@@ -108,6 +117,7 @@ class RoutingTests(unittest.TestCase):
         self.addCleanup(fake.close)
         daemon_request({"op": "send", "room": "!r:e", "body": "Grüße 🎁"})
         fake.thread.join(timeout=5)
+        assert fake.received is not None
         self.assertEqual(fake.received["body"], "Grüße 🎁")
 
 

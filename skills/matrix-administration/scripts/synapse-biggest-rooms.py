@@ -4,6 +4,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
 # ///
 """Print the largest rooms on the homeserver by Synapse-estimated DB size.
 
@@ -41,14 +44,14 @@ def main() -> int:
     rooms.sort(key=lambda r: r.get("estimated_size", 0), reverse=True)
     rooms = rooms[: args.limit]
 
-    rows = []
+    rows: list[dict[str, str]] = []
     for r in rooms:
         info = admin_request(config, "GET", f"/v1/rooms/{quote(r['room_id'])}")
         name = info.get("name") if isinstance(info, dict) else None
         rows.append(
             {
                 "room_id": r["room_id"],
-                "name": name,
+                "name": name or "-",
                 "size": pretty_bytes(r.get("estimated_size", 0)),
             }
         )
@@ -57,9 +60,8 @@ def main() -> int:
     width_size = max((len(row["size"]) for row in rows), default=4)
     print(f"{'room_id'.ljust(width_id)}  {'size'.rjust(width_size)}  name")
     for row in rows:
-        name = row["name"] or "-"
         print(
-            f"{row['room_id'].ljust(width_id)}  {row['size'].rjust(width_size)}  {name}"
+            f"{row['room_id'].ljust(width_id)}  {row['size'].rjust(width_size)}  {row['name']}"
         )
     return 0
 

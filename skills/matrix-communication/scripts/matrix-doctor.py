@@ -4,6 +4,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
+#
+# [tool.ty.environment]
+# root = ["."]
 # ///
 """Matrix Skill health check and E2EE binary installer.
 
@@ -23,11 +26,13 @@ Options:
     --help      Show this help
 """
 
+import io
 import json
 import os
 import socket
 import subprocess
 import sys
+from typing import cast
 
 # Add script directory to path for _lib imports
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,8 +40,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lib import cli, cutover, http
 from _lib.config import TokenSourceError, get_config_path, resolve_tokens
 
-sys.stdout.reconfigure(line_buffering=True)
-sys.stderr.reconfigure(line_buffering=True)
+# Typed as TextIO, which lacks reconfigure(); the standard streams are TextIOWrapper.
+cast(io.TextIOWrapper, sys.stdout).reconfigure(line_buffering=True)
+cast(io.TextIOWrapper, sys.stderr).reconfigure(line_buffering=True)
 
 
 def check_e2ee_cli(install: bool = False, offline: bool = False) -> tuple[bool, str]:
