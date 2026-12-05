@@ -1,0 +1,1 @@
+- `.claude-plugin/plugin.json` no longer carries the `support` key, which is no Claude Code manifest field. The claude.ai marketplace import stripped it with a warning.
