@@ -24,10 +24,6 @@
     "notification",
     "matrix-sdk"
   ],
-  "support": {
-    "issues": "https://github.com/lufox-digital/matrix-skill/issues",
-    "source": "https://github.com/lufox-digital/matrix-skill"
-  },
   "skills": [
     "./skills/matrix-communication",
     "./skills/matrix-administration",
